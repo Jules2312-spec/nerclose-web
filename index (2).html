@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Nerclose | Inicio</title>
+    <style>
+        /* Estilos base para que se vea bien sin el archivo styles.css */
+        :root {
+            --fondo: #0a0a0b;
+            --tarjeta: #16161a;
+            --azul-neon: #00d4ff;
+            --borde: #333;
+            --texto: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            font-family: 'Exo 2', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0,0,0,0.8);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; }
+        .logo span { color: var(--azul-neon); }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; cursor: pointer; }
+        .nav-links a:hover { color: var(--azul-neon); }
+
+        .pagina { display: none; padding: 50px 10%; min-height: 80vh; }
+        .pagina.activa { display: block; }
+
+        .titulo-seccion { color: var(--azul-neon); font-family: 'Orbitron'; font-size: 0.9rem; letter-spacing: 2px; }
+        .titulo-seccion-grande { font-size: 2.5rem; margin-bottom: 30px; }
+
+        .tarjeta { background: var(--tarjeta); padding: 30px; border-radius: 10px; border: 1px solid var(--borde); margin-bottom: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        .login-caja { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
+        input { padding: 12px; background: #000; border: 1px solid var(--borde); color: white; border-radius: 5px; }
+        input[type="button"] { background: var(--azul-neon); color: black; font-weight: bold; cursor: pointer; border: none; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--borde); }
+        th { color: var(--azul-neon); }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--borde); font-size: 0.8rem; }
+        footer span { color: var(--azul-neon); }
+
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ner<span>close</span></div>
+        <ul class="nav-links">
+            <li><a onclick="mostrar('quienes-somos')">Quiénes somos</a></li>
+            <li><a onclick="mostrar('contacto')">Contacto</a></li>
+            <li><a onclick="mostrar('el-producto')">El producto</a></li>
+            <li><a onclick="mostrar('noticontrol')">Noticontrol</a></li>
+        </ul>
+    </nav>
+
+    <section class="pagina activa" id="quienes-somos">
+        <p class="titulo-seccion">// Conócenos</p>
+        <h1 class="titulo-seccion-grande">Innovación en Seguridad</h1>
+        <p>Somos <strong>Nerclose</strong>, una empresa de Cali dedicada a crear soluciones electrónicas para espacios cerrados.</p>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <h3>Nuestra Misión</h3>
+                <p>Buscamos desarrollar soluciones tecnológicas accesibles e innovadoras que faciliten el control, registro y monitoreo eficiente del flujo de personas.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Visión 2030</h3>
+                <p>Consolidarnos en el 2030 como la empresa líder de Cali en optimización de flujo y monitoreo mediante tecnología confiable.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pagina" id="contacto">
+        <p class="titulo-seccion">// Red de apoyo</p>
+        <h2 class="titulo-seccion-grande">Contáctanos</h2>
+        <div class="tarjeta">
+            <p>📍 <strong>Ubicación:</strong> Cali, Colombia</p>
+            <p>📧 <strong>Email:</strong> nerclose@gmail.com</p>
+            <p>📱 <strong>contacto:</strong> atraves de este link podras contactarnos <link>https://w.app/wxjcxl </link> </p>
+            <p>Estamos en el Colegio Comfandi El Prado listos para atender tus dudas.</p>
+        </div>
+    </section>
+
+    <section class="pagina" id="el-producto">
+        <p class="titulo-seccion">// Nerclose</p>
+        <h2 class="titulo-seccion-grande">Nuestro Producto</h2>
+        <div class="tarjeta">
+            <h3>NotiControl</h3>
+            <p>Sistema diseñado para controlar, identificar y monitorear el flujo de pacientes mediante dispositivos ESP32 y herramientas digitales integradas.</p>
+        </div>
+    </section>
+
+    <section class="pagina" id="noticontrol">
+        <div id="seccion-login">
+            <p class="titulo-seccion">// System.Access_Required</p>
+            <h2 class="titulo-seccion-grande">Iniciar Sesión</h2>
+            <form class="login-caja">
+                <input type="text" id="user" placeholder="USUARIO">
+                <input type="text" placeholder="ID INSTITUCIÓN">
+                <input type="email" placeholder="EMAIL">
+                <input type="password" placeholder="CONTRASEÑA">
+                <input type="button" value="Autenticar" onclick="simularLogin()">
+            </form>
+        </div>
+
+        <div id="seccion-dashboard" style="display: none;">
+            <div style="width: 100%; text-align: center;">
+                <p class="titulo-seccion">// Terminal_Active</p>
+                <h2 class="titulo-seccion-grande">Bienvenido, <span id="nombre-usuario"></span></h2>
+                <div class="tarjeta" style="margin-top: 30px; text-align: left;">
+                    <h3>Información de Pacientes (Simulación)</h3>
+                    <p>Monitoreo en tiempo real desde ESP32 (192.168.80.20):</p>
+                    <hr style="border-color: var(--borde); margin: 20px 0;">
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>UID Tag</th>
+                                <th>Paciente</th>
+                                <th>Habitación</th>
+                                <th>Fecha / Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>4A:5B:6C:7D</td>
+                                <td>Juan Pérez</td>
+                                <td>Piso 3 - Hab 301</td>
+                                <td>2024-05-20 14:30</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>12:34:56:78</td>
+                                <td>Maria Garcia</td>
+                                <td>Piso 2 - Hab 205</td>
+                                <td>2024-05-20 15:10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button onclick="cerrarSesion()" style="background:none; border:1px solid red; color:red; padding:10px; cursor:pointer; margin-top:20px;">Cerrar Terminal</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>Nerclose</span> — Tecnología para la vida</p>
+    </footer>
+
+    <script>
+        // Función para cambiar de pestañas
+        function mostrar(id) {
+            var paginas = document.getElementsByClassName('pagina');
+            for (var i = 0; i < paginas.length; i++) {
+                paginas[i].classList.remove('activa');
+            }
+            document.getElementById(id).classList.add('activa');
+        }
+
+        // Simulación de Login sin PHP
+        function simularLogin() {
+            const usuario = document.getElementById('user').value;
+            if(usuario === "") {
+                alert("Por favor ingresa un usuario");
+                return;
+            }
+            document.getElementById('nombre-usuario').innerText = usuario;
+            document.getElementById('seccion-login').style.display = 'none';
+            document.getElementById('seccion-dashboard').style.display = 'block';
+        }
+
+        function cerrarSesion() {
+            document.getElementById('seccion-login').style.display = 'block';
+            document.getElementById('seccion-dashboard').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
